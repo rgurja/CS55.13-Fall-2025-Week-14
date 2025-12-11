@@ -65,8 +65,16 @@ const jsonString = await got(singlePostURL);
 const post = JSON.parse(jsonString.body);
 
 // Convert post content (HTML) into processed HTML string
-const processedContent = await remark().use(html).process(post.content.rendered || '');
+
+const processedContent = await remark().use(html).process(post.acf.description || '');
 const contentHtml = processedContent.toString();
+//const rawContent = post.acf?.description 
+  //  || post.acf?.descriptions 
+   // || '';
+
+//const processedContent = await remark().use(html).process(rawContent);
+//const contentHtml = processedContent.toString();
+
 
 return {
 id: post.id.toString(),

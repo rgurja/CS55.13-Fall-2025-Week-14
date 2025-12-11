@@ -11,7 +11,7 @@ export default function HomePost({ postData }) {
       </Head>
 
       <article>
-        <h1 className={utilStyles.headingXl}>{postData.title.rendered}</h1>
+        <h1 className={utilStyles.headingXl}>{postData.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
       </article>
     </Layout>

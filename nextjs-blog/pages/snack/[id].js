@@ -7,11 +7,11 @@ export default function SnackPost({ postData }) {
   return (
     <Layout>
       <Head>
-        <title>{postData.title.rendered}</title>
+        <title>{postData.title}</title>
       </Head>
 
       <article>
-        <h1 className={utilStyles.headingXl}>{postData.title.rendered}</h1>
+        <h1 className={utilStyles.headingXl}>{postData.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
       </article>
     </Layout>
